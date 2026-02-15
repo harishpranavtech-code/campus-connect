@@ -17,7 +17,13 @@ const buildApp = (opts = {}) => {
 
   // Register CORS
   app.register(cors, {
-    origin: process.env.FRONTEND_URL || "*",
+    origin: (origin, cb) => {
+      if (!origin || origin.includes("vercel.app")) {
+        cb(null, true);
+      } else {
+        cb(new Error("Not allowed"));
+      }
+    },
     credentials: true,
   });
 
